@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>사이트 만들기 : 카드유형02</title>
+    <link rel="stylesheet" href="../../javascript/assets/css/style.css">
+    <link rel="stylesheet" href="../../javascript/assets/css/dracula.css">
+
+</head>
+
+<body>
+    <header id="header">
+        <h1><a href="../index.html">SITE</a></h1>
+        <nav class="header_nav">
+            <ul class="study">
+                <li><a href="sitecard01.html">사이트 만들기 : 카드유형01</a></li>
+                <li class="active"><a href="sitecard02.html">사이트 만들기 : 카드유형02</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- //header -->
+    <main id="main">
+        <div class="document">
+            <h2 class="t_tit">사이트 만들기 : 카드유형02</h2>
+
+            <p class="t_desc2">
+                사이트의 유형은 다양합니다. 메뉴, 배너, 이미지, 슬라이드, 동영상 외에도 많은 유형이 있지만, 그 중에서 <i>카드 유형</i>에 대해 알아봅시다.
+            </p>
+
+            <hr>
+
+            <div class="t_iframe" style="min-height: 1000px; padding-top: 0;">
+                <iframe src="https://kimyihyung.github.io/coding/site/cardType/cardType02.html"
+                    frameborder="0"></iframe>
+            </div>
+
+            <div class="t_link">
+                <a href="https://github.com/kimyihyung/coding/blob/main/site/cardType/cardType02.html" target="blank">원본
+                    소스 보기</a>
+                <a href="https://kimyihyung.github.io/coding/site/cardType/cardType02.html" target="_blank">원본 사이트</a>
+            </div>
+
+            <hr>
+
+            <h3 class="t_tit2">Figma</h3>
+            <p class="t_desc2">코드를 진행하기에 앞서, 피그마를 이용해서 웹사이트를 디자인합니다. <br>
+                컴포넌트를 만들어서 원본을 이용하여 작업하면 중복되는 작업을 간단히 할 수 있습니다.
+            </p>
+            <div class="t_iframe">
+                <iframe style="border: 1px solid rgba(0, 0, 0, 0.1);" width="800" height="450"
+                    src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Ffile%2FwUvtbZqHuvKFpB0uXVpCaw%2F%25EC%2582%25AC%25EC%259D%25B4%25ED%258A%25B8-%25EB%25A7%258C%25EB%2593%25A4%25EA%25B8%25B0%3Fnode-id%3D98%253A5"
+                    allowfullscreen></iframe>
+            </div>
+
+            <hr>
+
+            <h3 class="t_tit2">CSS</h3>
+            <p class="t_desc2"> '>' 를 사용하여 바로 아래 자식요소만 적용시킵니다.<br>
+                display: flex;를 사용하여 정렬을 합니다. <i>justify-content: space-between;</i> 으로 아이템들의 “사이(between)”에 균일한 간격을 만들어
+                줍니다.</p>
+                <br>
+            <h3 class="t_tit3">ir 효과</h3>
+            <p class="t_desc2">ir효과는 이미지 대체 효과입니다. alt와 같이 웹표준 준수를 위해 사용됩니다.<br>
+                사진이 있을 경우에는 사진이 보이지만, 없는 경우에 글자로 이미지의 정보를 확인할 수 있습니다.
+            </p>
+            <p class="t_box">
+                <i>ir 효과(이미지 대체 효과 == alt)</i>
+                .ir {<br>
+                display: block;<br>
+                overflow: hidden;<br>
+                font-size: 0;<br>
+                line-height: 0;<br>
+                text-indent: -9999px;<br>
+                }
+            </p>
+
+            <h3 class="t_tit3">텍스트 줄임효과</h3>
+            <p class="t_desc2">원하는 만큼의 줄의 양 만큼만 표시할 수 있는 방법입니다.<br>
+                표시할 글자의 양이 많은 경우에는 '...'으로 이후의 글자를 표기하며 줄여줍니다.<br>
+                텍스트를 깔끔하게 표현할 수 있습니다.
+            </p>
+            <p class="t_box">
+                <i>n줄만 남기고 줄이는 코드</i><br>
+                overflow: hidden;<br>
+                text-overflow: ellipsis;<br>
+                display: -webkit-box;<br>
+                -webkit-line-clamp: n; 표기하고 싶은 줄의 수치에 따라 변동합니다.<br>
+                -webkit-box-orient: vertical;
+            </p>
+            <div class="t_code">
+<pre><code>/* fonts */
+@import url('https://webfontworld.github.io/gmarket/GmarketSans.css');
+
+.gmark {
+    font-family: GmarketSans;
+    font-weight: 500;
+}
+
+/* reset */
+* {
+    margin: 0;
+    padding: 0;
+}
+
+a {
+    text-decoration: none;
+    color: #000;
+}
+
+img {
+    width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: normal;
+}
+
+/* common */
+.container {
+    width: 1160px;
+    padding: 0 20px;
+    margin: 0 auto;
+    min-width: 1160px;
+}
+
+.section {
+    padding: 120px 0;
+}
+
+.section>h2 {
+    font-size: 50px;
+    line-height: 1;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.section>p {
+    font-size: 22px;
+    font-weight: 300;
+    color: #666;
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+.gray {
+    background-color: #f5f5f5;
+}
+
+/* ir 효과(이미지 대체 효과 == alt) */
+.ir {
+    display: block;
+    overflow: hidden;
+    font-size: 0;
+    line-height: 0;
+    text-indent: -9999px;
+}
+
+/* cardType02 */
+.card__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.card__inner .card {
+    width: 24%;
+    position: relative;
+}
+
+.card__inner .card:first-child {
+    margin-bottom: 50px;
+}
+
+.card__inner .card img {
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+.card__inner .card .tit {
+    font-size: 28px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    padding-right: 20px;
+}
+
+.card__inner .card .desc {
+    font-size: 18px;
+    font-weight: 300;
+    color: #666;
+    line-height: 1.4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+.card__inner .card .more {
+    width: 24px;
+    height: 24px;
+    background-image: url(img/arrow.svg);
+    display: block;
+    position: absolute;
+    right: 0;
+    top: 230px;
+    border-radius: 5px;
+}
+</code></pre>
+            </div>
+
+            <h3 class="t_tit2">HTML</h3>
+            <p class="t_desc2">svg이미지를 사용했습니다. <i>aria-hidden="true"</i>을 사용하면 스크인리더 프로그램이 svg파일을 읽지 않으며, 웹 접근성에 도움을
+                줍니다.
+            </p>
+            <div class="t_code">
+<pre><code>&lt;section id="cardType02" class="card__wrap gmark section gray"&gt;
+&lt;h2&gt;포트폴리오 구경하기&lt;/h2&gt;
+&lt;p&gt;웹디자이너, 웹 퍼블리셔, 프론트앤드 개발자 포트폴리오입니다.&lt;br&gt;
+    열심히 만들었으니 소중히 봐주세요!🦁
+&lt;/p&gt;
+&lt;div class="card__inner container"&gt;
+    &lt;article class="card"&gt;
+        &lt;img src="img/card_bg02_01.jpg" alt="영화"&gt;
+        &lt;h3 class="tit"&gt;영화를 보는 것의 대표적인 방법은 극장&lt;/h3&gt;
+        &lt;p class="desc"&gt;장면을 연속적으로 촬영하여&lt;br&gt;
+            기록한 동영상을, 어떤 내용을&lt;br&gt;
+            전달하게끔 만든 영상물.&lt;br&gt;영화를 보는 것의 대표적인 방법은 극장
+        &lt;/p&gt;
+        &lt;a href="#" class="more"&gt;&lt;span class="ir"&gt;더보기&lt;/span&gt;&lt;/a&gt;
+    &lt;/article&gt;
+
+    &lt;article class="card"&gt;
+        &lt;img src="img/card_bg02_02.jpg" alt="영화"&gt;
+        &lt;h3 class="tit"&gt;영화&lt;/h3&gt;
+        &lt;p class="desc"&gt;장면을 연속적으로 촬영하여&lt;br&gt;
+            기록한 동영상을, 어떤 내용을&lt;br&gt;
+            전달하게끔 만든 영상물.&lt;br&gt;
+        &lt;/p&gt;
+        &lt;a href="#" class="more"&gt;&lt;span class="ir"&gt;더보기&lt;/span&gt;&lt;/a&gt;
+    &lt;/article&gt;
+
+    &lt;article class="card"&gt;
+        &lt;img src="img/card_bg02_03.jpg" alt="영화"&gt;
+        &lt;h3 class="tit"&gt;영화&lt;/h3&gt;
+        &lt;p class="desc"&gt;장면을 연속적으로 촬영하여&lt;br&gt;
+            기록한 동영상을, 어떤 내용을&lt;br&gt;
+            전달하게끔 만든 영상물.&lt;br&gt;
+        &lt;/p&gt;
+        &lt;a href="#" class="more"&gt;&lt;span class="ir"&gt;더보기&lt;/span&gt;&lt;/a&gt;
+    &lt;/article&gt;
+
+    &lt;article class="card"&gt;
+        &lt;img src="img/card_bg02_04.jpg" alt="영화"&gt;
+        &lt;h3 class="tit"&gt;영화&lt;/h3&gt;
+        &lt;p class="desc"&gt;장면을 연속적으로 촬영하여&lt;br&gt;
+            기록한 동영상을, 어떤 내용을&lt;br&gt;
+            전달하게끔 만든 영상물.&lt;br&gt;
+        &lt;/p&gt;
+        &lt;a href="#" class="more"&gt;&lt;span class="ir"&gt;더보기&lt;/span&gt;&lt;/a&gt;
+    &lt;/article&gt;
+
+    &lt;article class="card"&gt;
+        &lt;img src="img/card_bg02_05.jpg" alt="영화"&gt;
+        &lt;h3 class="tit"&gt;영화&lt;/h3&gt;
+        &lt;p class="desc"&gt;장면을 연속적으로 촬영하여&lt;br&gt;
+            기록한 동영상을, 어떤 내용을&lt;br&gt;
+            전달하게끔 만든 영상물.&lt;br&gt;
+        &lt;/p&gt;
+        &lt;a href="#" class="more"&gt;&lt;span class="ir"&gt;더보기&lt;/span&gt;&lt;/a&gt;
+    &lt;/article&gt;
+
+    &lt;article class="card"&gt;
+        &lt;img src="img/card_bg02_06.jpg" alt="영화"&gt;
+        &lt;h3 class="tit"&gt;영화&lt;/h3&gt;
+        &lt;p class="desc"&gt;장면을 연속적으로 촬영하여&lt;br&gt;
+            기록한 동영상을, 어떤 내용을&lt;br&gt;
+            전달하게끔 만든 영상물.&lt;br&gt;
+        &lt;/p&gt;
+        &lt;a href="#" class="more"&gt;&lt;span class="ir"&gt;더보기&lt;/span&gt;&lt;/a&gt;
+    &lt;/article&gt;
+
+    &lt;article class="card"&gt;
+        &lt;img src="img/card_bg02_07.jpg" alt="영화"&gt;
+        &lt;h3 class="tit"&gt;영화&lt;/h3&gt;
+        &lt;p class="desc"&gt;장면을 연속적으로 촬영하여&lt;br&gt;
+            기록한 동영상을, 어떤 내용을&lt;br&gt;
+            전달하게끔 만든 영상물.&lt;br&gt;
+        &lt;/p&gt;
+        &lt;a href="#" class="more"&gt;&lt;span class="ir"&gt;더보기&lt;/span&gt;&lt;/a&gt;
+    &lt;/article&gt;
+
+    &lt;article class="card"&gt;
+        &lt;img src="img/card_bg02_08.jpg" alt="영화"&gt;
+        &lt;h3 class="tit"&gt;영화&lt;/h3&gt;
+        &lt;p class="desc"&gt;장면을 연속적으로 촬영하여&lt;br&gt;
+            기록한 동영상을, 어떤 내용을&lt;br&gt;
+            전달하게끔 만든 영상물.&lt;br&gt;
+        &lt;/p&gt;
+        &lt;a href="#" class="more"&gt;&lt;span class="ir"&gt;더보기&lt;/span&gt;&lt;/a&gt;
+    &lt;/article&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+</code></pre>
+            </div>
+        </div>
+    </main>
+    <!-- //main -->
+    <footer id="footer">
+        <a href="https://opyeb.com/contact/">https://opyeb.com/contact/</a>
+    </footer>
+    <!-- //footer -->
+    <script src="../../javascript/assets/js/highlight.min.js"></script>
+    <script>
+        hljs.highlightAll();
+    </script>
+</body>
+
+</html>
