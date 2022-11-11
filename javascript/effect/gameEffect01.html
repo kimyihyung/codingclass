@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="../assets/css/game.css">
     <link rel="stylesheet" href="../assets/css/music.css">
     <link rel="stylesheet" href="../assets/css/memory.css">
+    <link rel="stylesheet" href="../assets/css/tetris.css">
     <link rel="stylesheet" href="../assets/css/searchGame.css">
 </head>
 
@@ -39,7 +40,7 @@
             </div>
             <div class="icon3">
                 <img src="../assets/img/icon3.png" alt="뮤직">
-                <span>MUSIC</span>
+                <span>TETRIS</span>
             </div>
             <div class="icon4">
                 <img src="../assets/img/icon4.png" alt="뮤직">
@@ -49,7 +50,7 @@
                 <img src="../assets/img/icon5.png" alt="뮤직">
                 <span>SEARCH</span>
             </div>
-            <a href="https://github.com/kimyihyung/codingclass/blob/main/javascript/effect/gameEffect01.html">
+            <a href="https://github1s.com/kimyihyung/codingclass/blob/main/javascript/effect/gameEffect01.html">
                 <div class="icon6">
                     <img src="../assets/img/icon6.png" alt="뮤직">
                     <span>SOURCE</span>
@@ -577,6 +578,7 @@
         </div>
         <!-- //searchEffect -->
 
+        <!-- memory__wrap -->
         <div class="memory__wrap">
             <div class="memory__inner">
                 <div class="memory__header">
@@ -729,6 +731,39 @@
                 </div>
             </div>
         </div>
+        <!-- //memory__wrap -->
+
+        <!-- tetris__wrap -->
+        <div class="tetris__wrap">
+            <div class="tetris__main">
+                <h2>Tetris Game</h2>
+                <p class="tetris-start">START</p>
+            </div>
+            <div class="tetris__inner">
+                <div class="tetris__info">
+                    <h2 class="tetris__score">테트리스 게임</h2>
+                    <!-- <p class="tetris__score">Score : <span>0</span></p> -->
+                    <p class="tetris__line">Line : <span>0</span></p>
+                    <!-- <p class="tetris-close">Close</p> -->
+                    <img class="tetris-close" src="../assets/img/close.svg" alt="">
+                </div>
+                <div class="tetris__play">
+                    <div class="playground">
+                        <ul></ul>
+                    </div>
+                </div>
+            </div>
+            <div class="tetris__restart">
+                <div class="desc">GAME OVER</div>
+                <div class="tetris__total">
+                    <div class="time"><span>0</span> 초</div>
+                    <div class="line"><span>0</span> 줄</div>
+                </div>
+                <div class="tetris__score"><span>0</span> 점</div>
+                <div class="restart__btn">RESTART</div>
+            </div>
+        </div>
+        <!-- //tetris__wrap -->
     </div>
     <!-- //게임 -->
 
@@ -742,13 +777,14 @@
     <script src="../assets/js/gsap.min.js"></script>
     <script src="../assets/js/music.js"></script>
     <script src="../assets/js/memory.js"></script>
+    <script src="../assets/js/tetris.js"></script>
     <script src="../assets/js/searchEffect08 copy.js"></script>
     <script>
         document.cookie = "safeCookie1=foo; SameSite=Lax";
         document.cookie = "safeCookie2=foo";
         document.cookie = "crossCookie=bar; SameSite=None; Secure";
 
-        $(".music__wrap, .memory__wrap").draggable();
+        $(".music__wrap, .memory__wrap, .tetris__wrap").draggable();
         $(".icon1").draggable({
             drag: function () {
                 $(".cursor img").attr("src", "../assets/img/game_mouse01.png")
@@ -872,16 +908,16 @@
         });
     </script>
     <script>
-        const sourceIcon = document.querySelector(".icon6");
-        const sourceOpen = document.querySelector(".sourceCont");
-        const sourceClose = document.querySelector(".sourceCont_header img");
+        // const sourceIcon = document.querySelector(".icon6");
+        // const sourceOpen = document.querySelector(".sourceCont");
+        // const sourceClose = document.querySelector(".sourceCont_header img");
 
-        sourceIcon.addEventListener("click", () => {
-            sourceOpen.style.display = "block";
-        });
-        sourceClose.addEventListener("click", () => {
-            sourceOpen.style.display = "none";
-        });
+        // sourceIcon.addEventListener("click", () => {
+        //     sourceOpen.style.display = "block";
+        // });
+        // sourceClose.addEventListener("click", () => {
+        //     sourceOpen.style.display = "none";
+        // });
     </script>
     <script>
         const memoryIcon = document.querySelector(".icon4");
@@ -893,6 +929,20 @@
         });
         memoryClose.addEventListener("click", () => {
             memoryOpen.classList.remove("show");
+        });
+    </script>
+    <script>
+        document.querySelector(".icon3").addEventListener("click", () => {
+            document.querySelector(".tetris__wrap").style.display = "block";
+        });
+        document.querySelector(".tetris-close").addEventListener("click", () => {
+            document.querySelector(".tetris__wrap").style.display = "none";
+            document.querySelector(".tetris__main").style.display = "block";
+            document.querySelector(".tetris__inner").style.display = "none";
+            document.querySelector(".tetris__info").style.display = "none";
+
+            document.querySelector(".tetris__line span").innerHTML = 0;
+            document.querySelector(".tetris__score span").innerHTML = 0;
         });
     </script>
     <script>
@@ -912,33 +962,33 @@
         });
     </script>
     <script>
-        // 클릭시 창 최상단에 위치
+        // 최상단에 위치
         // music__wrap
         // sourceCont
         // search__wrap
         // memory__wrap
         document.querySelector(".music__wrap").addEventListener("mousedown", () => {
             document.querySelector(".music__wrap").style.zIndex = 50;
-            document.querySelector(".sourceCont").style.zIndex = 0;
+            //document.querySelector(".sourceCont").style.zIndex = 0;
             document.querySelector(".search__wrap").style.zIndex = 0;
             document.querySelector(".memory__wrap").style.zIndex = 0;
         });
-        document.querySelector(".sourceCont").addEventListener("mousedown", () => {
-            document.querySelector(".sourceCont").style.zIndex = 50;
-            document.querySelector(".music__wrap").style.zIndex = 0;
-            document.querySelector(".search__wrap").style.zIndex = 0;
-            document.querySelector(".memory__wrap").style.zIndex = 0;
-        });
+        // document.querySelector(".sourceCont").addEventListener("mousedown", () => {
+        //     document.querySelector(".sourceCont").style.zIndex = 50;
+        //     document.querySelector(".music__wrap").style.zIndex = 0;
+        //     document.querySelector(".search__wrap").style.zIndex = 0;
+        //     document.querySelector(".memory__wrap").style.zIndex = 0;
+        // });
         document.querySelector(".search__wrap").addEventListener("mousedown", () => {
             document.querySelector(".search__wrap").style.zIndex = 50;
             document.querySelector(".music__wrap").style.zIndex = 0;
-            document.querySelector(".sourceCont").style.zIndex = 0;
+            //document.querySelector(".sourceCont").style.zIndex = 0;
             document.querySelector(".memory__wrap").style.zIndex = 0;
         });
         document.querySelector(".memory__wrap").addEventListener("mousedown", () => {
             document.querySelector(".memory__wrap").style.zIndex = 50;
             document.querySelector(".music__wrap").style.zIndex = 0;
-            document.querySelector(".sourceCont").style.zIndex = 0;
+            //document.querySelector(".sourceCont").style.zIndex = 0;
             document.querySelector(".search__wrap").style.zIndex = 0;
         });
     </script>
