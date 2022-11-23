@@ -36,11 +36,12 @@ header {
   padding: 0 10px;
   align-items: center;
   background-color: rgba(255, 255, 255, 0);
+  top: 5px;
 }
 
 /* 섹션 */
 #section1 {
-  background: #f22511;
+  background: #3a6440;
   height: 5000vh;
 }
 .sec1 {
@@ -51,12 +52,12 @@ header {
   background-position: center center;
   background-repeat: repeat;
 }
-.sec1_ani2 {
+.sec2_ani2 {
   font-family: "Jost";
   font-weight: 900;
   color: #fff;
   text-align: center;
-  line-height: 0.8;
+  line-height: 0.85;
   font-size: 15vw;
   text-transform: uppercase;
 }
