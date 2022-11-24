@@ -126,6 +126,7 @@ header {
   background: #000;
 }
 .sec2_ani7 {
+  width: 100%;
   color: rgba(255, 255, 255, 0);
   opacity: 1;
   text-transform: uppercase;
